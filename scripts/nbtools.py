@@ -22,8 +22,10 @@ FIG_DIR.mkdir(parents=True, exist_ok=True)
 df = load_clean()
 df["cat"] = df["category"].map(CATEGORY_LABELS)
 # Tập có lương hợp lệ: bỏ "Thoả thuận" và ngoại lai
-sal = df[~df["salary_negotiable"] & ~df["salary_outlier"]].copy()
-print(f"Tất cả tin: {len(df):,} | Tin có lương hợp lệ: {len(sal):,}")
+published = df.loc[~df["salary_negotiable"]]
+sal = published.loc[~published["salary_outlier"]].copy()
+print(f"Tất cả tin: {len(df):,} → bỏ {len(df)-len(published):,} tin thoả thuận → {len(published):,} "
+      f"→ bỏ {len(published)-len(sal):,} ngoại lai → {len(sal):,} tin lương hợp lệ")
 
 def savefig(name):
     plt.tight_layout()

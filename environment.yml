@@ -17,3 +17,5 @@ dependencies:
   - pyarrow
   - pytest
   - nbconvert
+  - nbformat
+  - nbclient

@@ -12,6 +12,7 @@ from sklearn.decomposition import TruncatedSVD
 from sklearn.dummy import DummyRegressor
 from sklearn.ensemble import HistGradientBoostingRegressor
 from sklearn.feature_extraction.text import TfidfVectorizer
+from sklearn.impute import SimpleImputer
 from sklearn.linear_model import Ridge
 from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
 from sklearn.pipeline import Pipeline
@@ -45,7 +46,8 @@ def _tfidf(min_df: int) -> TfidfVectorizer:
 def make_models(tfidf_min_df: int = 3, svd_components: int = 100) -> dict[str, Pipeline]:
     ridge_pre = ColumnTransformer([
         ("cat", OneHotEncoder(handle_unknown="ignore"), CAT_COLS),
-        ("num", StandardScaler(), NUM_COLS),
+        ("num", Pipeline([("impute", SimpleImputer(strategy="median")),
+                          ("scale", StandardScaler())]), NUM_COLS),
         ("txt", _tfidf(tfidf_min_df), TEXT_COL),
     ])
     hgb_pre = ColumnTransformer([
