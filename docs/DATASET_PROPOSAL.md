@@ -2,6 +2,7 @@
 
 - **Thành viên:** Lý Huỳnh Minh Đăng (`24127272`), Trần Minh Tiến (`24127130`), Trương Lê Trung Hiếu (`24127169`)
 - **Repository:** https://github.com/DankDaPancake/CSC17104-final-project
+- **Trạng thái:** Giảng viên đã duyệt VietJobs cho đồ án.
 
 ## 1. Bộ dữ liệu: VietJobs
 - **Mô tả:** 48.092 tin tuyển dụng tiếng Việt thu thập từ TopCV năm 2025, phủ 34 tỉnh/thành, 16 nhóm ngành.
@@ -31,3 +32,27 @@
 | Q4 | Tiến | Phúc lợi nào phổ biến nhất; lương cao có đi kèm nhiều phúc lợi hơn không? |
 | Q5 | Hiếu | Kỹ năng nào được tuyển nhiều nhất theo ngành; kỹ năng nào gắn với lương cao hơn? |
 | Q6 (ML) | Hiếu | Dự đoán mức lương đăng tuyển từ ngành, vùng, kinh nghiệm, loại hợp đồng và văn bản tin tuyển dụng (baseline vs Ridge vs Gradient Boosting). |
+
+## Nguồn gốc & Trích dẫn (BibTeX)
+
+Hieu Pham Dinh, Hung Nguyen Huy và Mo El-Haj (VinNLP, VinUniversity) công bố VietJobs tại LREC 2026.
+Nguồn: <https://aclanthology.org/2026.lrec-1.501/>, <https://arxiv.org/abs/2603.05262>,
+<https://github.com/VinNLP/VietJobs>, <https://huggingface.co/datasets/dinhieufam/VietJobs>.
+
+Mã nguồn GitHub dùng MIT. Bài báo dùng CC BY 4.0. Trang dataset Hugging Face không công bố giấy phép
+riêng cho CSV. Nhóm chỉ dùng dữ liệu cho đồ án, trích dẫn nguồn và giữ CSV/Parquet ngoài Git, không phân phối lại.
+
+```bibtex
+@inproceedings{pham-dinh-etal-2026-vietjobs,
+  title = {{VietJobs}: A Vietnamese Job Advertisement Dataset},
+  author = {Pham Dinh, Hieu and Nguyen Huy, Hung and El-Haj, Mo},
+  booktitle = {Proceedings of the Fifteenth Language Resources and Evaluation Conference},
+  year = {2026},
+  month = may,
+  address = {Palma de Mallorca, Spain},
+  publisher = {ELRA Language Resource Association},
+  pages = {6322--6331},
+  doi = {10.63317/2nkvn5bc8dou},
+  url = {https://aclanthology.org/2026.lrec-1.501/}
+}
+```

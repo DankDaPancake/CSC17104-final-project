@@ -3,7 +3,7 @@
 Đồ án cuối kỳ môn **CSC17104 – Lập trình cho Khoa học Dữ liệu** — Nhóm **drn<5** (3 thành viên).
 
 ## Trạng thái dự án
-- **Bộ dữ liệu:** Nhóm đã chốt **VietJobs** (48.092 tin tuyển dụng TopCV, 18 cột) — chờ giảng viên duyệt (đề xuất: [docs/DATASET_PROPOSAL.md](docs/DATASET_PROPOSAL.md))
+- **Bộ dữ liệu:** Giảng viên đã duyệt **VietJobs** (48.092 tin tuyển dụng TopCV, 18 cột) cho đồ án. Xem [đề xuất bộ dữ liệu](docs/DATASET_PROPOSAL.md).
 - **Thiết kế & kế hoạch:** [docs/superpowers/specs/](docs/superpowers/specs/) · [docs/superpowers/plans/](docs/superpowers/plans/)
 - **Hạn nộp:** 15/12/2026
 
@@ -23,11 +23,13 @@ CSC17104-final-project/
 │   ├── 05_q3_negotiable_salary.ipynb        # Q3 – Tiến
 │   ├── 06_q4_benefits.ipynb                 # Q4 – Tiến
 │   ├── 07_q5_skills.ipynb                   # Q5 – Hiếu
-│   └── 08_q6_salary_prediction.ipynb        # Q6 (ML) – Hiếu
-├── src/                      # cleaning.py, modeling.py (logic dùng chung, có test)
+│   ├── 08_q6_salary_prediction.ipynb        # Q6 (ML) – Hiếu
+│   └── 09_summary_reflection.ipynb
+├── src/                      # cleaning.py, taxonomy.py, modeling.py (logic dùng chung, có test)
 ├── tests/                    # pytest
 ├── scripts/                  # run_nb.py (chạy notebook), build_nb*.py (sinh notebook), build_slides.py
-├── reports/                  # report.md (báo cáo nháp), slides.pdf, figures/
+├── reports/                  # report.md (báo cáo nháp), figures/
+├── slides.pdf
 ├── environment.yml
 └── LLM_USAGE.md
 ```
@@ -69,12 +71,16 @@ curl -L -o data/raw/VietJobs.csv https://huggingface.co/datasets/dinhieufam/Viet
 ## Chạy lại toàn bộ
 
 ```bash
-python -m pytest                         # kiểm tra hàm làm sạch & mô hình
-python scripts/run_nb.py notebooks/0*.ipynb   # chạy notebook 01 → 08 theo thứ tự
-python scripts/build_slides.py               # tạo reports/slides.pdf từ hình
+python scripts/build_nb02.py
+python scripts/build_nb_analysis.py
+python scripts/build_nb08.py
+python scripts/run_nb.py "notebooks/0*.ipynb"
+python scripts/build_slides.py
+python -m pytest -v
 ```
 
-Notebook 02 phải chạy trước 03–08 (tạo `data/processed/vietjobs_clean.parquet`).
+Notebook 02 tạo `data/processed/vietjobs_clean.parquet`. Notebook 01 và 09 được lưu trực tiếp.
+Bộ slide xuất ra [slides.pdf](slides.pdf) ở thư mục gốc. Sau khi có Parquet, bộ kiểm thử dùng cả dữ liệu thật và dữ liệu tổng hợp.
 
 ## Thành viên nhóm (drn<5)
 
@@ -83,3 +89,55 @@ Notebook 02 phải chạy trước 03–08 (tạo `data/processed/vietjobs_clean
 | Lý Huỳnh Minh Đăng | 24127272 | Khởi tạo repo/khung dự án & Q1, Q2 |
 | Trần Minh Tiến | 24127130 | Tiếp nhận chốt dữ liệu/xin duyệt & Q3, Q4 |
 | Trương Lê Trung Hiếu | 24127169 | Dựng pipeline phân tích & Q5, Q6 (ML) |
+
+## Công trình công khai liên quan
+
+Bài báo LREC 2026 đánh giá phân loại ngành và ước lượng lương bằng LLM. Repo VinNLP công bố mã cho các thí nghiệm này.
+Trong tìm kiếm ngày 29/11/2026 trên Kaggle, Hugging Face và GitHub, nhóm chưa tìm thấy notebook EDA công khai dùng đúng bộ CSV VietJobs.
+Q1–Q5 nghiên cứu trung vị lương, mức công bố, phúc lợi và kỹ năng với phân tầng và kiểm tra độ nhạy. Q6 đánh giá mô hình nhẹ với chia nhóm văn bản và phân tích sai số để phục vụ người đọc tin. [Bài báo](https://aclanthology.org/2026.lrec-1.501/) · [Repo nghiên cứu](https://github.com/VinNLP/VietJobs)
+
+## Câu hỏi nghiên cứu
+
+| Câu hỏi | Phụ trách | Phương pháp |
+|---|---|---|
+| Q1. Lương khác thế nào theo vùng và ngành? | Đăng | D2, D4, D5, D6 |
+| Q2. Lương tăng bao nhiêu theo kinh nghiệm yêu cầu và khác nhau thế nào giữa ngành? | Đăng | D4, D5, D6 |
+| Q3. Tin lương thoả thuận tập trung ở đâu? | Tiến | D2, D4, D5, D6 |
+| Q4. Phúc lợi nào phổ biến và thay đổi ra sao theo lương? | Tiến | D2, D3, D4, D5, D6 |
+| Q5. Kỹ năng nào phổ biến và gắn với chênh lệch lương? | Hiếu | D2, D3, D4, D5, D6 |
+| Q6. Dự đoán lương đăng tuyển từ nội dung tin được đến đâu? | Hiếu | ML: chống rò rỉ, baseline, GroupKFold, đánh giá test, phân tích lỗi và giải thích |
+
+D2 là tái cấu trúc dữ liệu, D4 là kiểm soát nhiễu, D5 là kiểm định và lượng hoá độ bất định, D6 là kiểm tra độ nhạy.
+D3 là đặc trưng dẫn xuất (trung điểm lương, số tháng kinh nghiệm, nhóm kỹ năng và phúc lợi).
+
+## Phát hiện chính
+
+- **Bất ngờ nhất (Q3).** Tin TP.HCM có odds thoả thuận gấp 2,01 lần Hà Nội sau điều chỉnh ngành, kinh nghiệm và hợp đồng (CI95 1,93–2,12). Nhóm trên 5 năm có odds gấp 6,20 lần nhóm 1–2 năm (CI95 4,44–8,66).
+- **Q1–Q2.** Chênh lệch giữa ngành cao nhất và thấp nhất là 7 triệu VND/tháng, so với 1 triệu giữa các vùng. Lương đăng tuyển gắn với thêm 22,15% mỗi năm kinh nghiệm yêu cầu sau điều chỉnh ngành và vùng.
+- **Q4.** Nhóm lương cao có thưởng hiệu quả/KPI/doanh số nhiều hơn nhóm thấp 13,53 điểm phần trăm (CI95 11,87–15,19). Tương quan giữa số nhóm phúc lợi và lương chỉ đạt ρ = 0,140.
+- **Q5.** SQL, Python và JavaScript vẫn có chênh lệch dương khi so cùng ngành và mức kinh nghiệm ở ngưỡng 20 tin mỗi phía, lần lượt +4,70; +5,80; +3,11 triệu/tháng. Canva và CapCut vẫn có chênh lệch âm.
+- **Q6.** Ridge giảm MAE từ 5,760 xuống 3,991 triệu/tháng. Với 59 tin trên 50 triệu, sai số có dấu trung vị là −41,08 triệu/tháng.
+
+## Nguồn gốc & Trích dẫn (BibTeX)
+
+Hieu Pham Dinh, Hung Nguyen Huy và Mo El-Haj (VinNLP, VinUniversity) công bố VietJobs tại LREC 2026.
+Nguồn: <https://aclanthology.org/2026.lrec-1.501/>, <https://arxiv.org/abs/2603.05262>,
+<https://github.com/VinNLP/VietJobs>, <https://huggingface.co/datasets/dinhieufam/VietJobs>.
+
+Mã nguồn GitHub dùng MIT. Bài báo dùng CC BY 4.0. Trang dataset Hugging Face không công bố giấy phép
+riêng cho CSV. Nhóm chỉ dùng dữ liệu cho đồ án, trích dẫn nguồn và giữ CSV/Parquet ngoài Git, không phân phối lại.
+
+```bibtex
+@inproceedings{pham-dinh-etal-2026-vietjobs,
+  title = {{VietJobs}: A Vietnamese Job Advertisement Dataset},
+  author = {Pham Dinh, Hieu and Nguyen Huy, Hung and El-Haj, Mo},
+  booktitle = {Proceedings of the Fifteenth Language Resources and Evaluation Conference},
+  year = {2026},
+  month = may,
+  address = {Palma de Mallorca, Spain},
+  publisher = {ELRA Language Resource Association},
+  pages = {6322--6331},
+  doi = {10.63317/2nkvn5bc8dou},
+  url = {https://aclanthology.org/2026.lrec-1.501/}
+}
+```
