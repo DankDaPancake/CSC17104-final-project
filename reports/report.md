@@ -82,7 +82,7 @@ Biểu đồ `q2_salary_by_experience.png` ghi cỡ mẫu của cả năm bậc 
 - Phân tầng theo ngành và kinh nghiệm vẫn giữ dấu của SQL, Python, JavaScript, Canva và CapCut ở cả hai ngưỡng hỗ trợ 10 và 20. Có 25/32 nhóm đạt 100 tin lương hợp lệ.
 - Ở ngưỡng 20 tin mỗi phía, SQL, Python và JavaScript chỉ còn hai ô CNTT (1–2 năm và 3–5 năm), với 136, 65 và 83 tin có kỹ năng. CI95 lần lượt là 1,13…6,80; 3,05…7,75 và 0,09…6,66 triệu. Ba ước lượng này chỉ mô tả tin CNTT. Canva (7 ô, 565 tin, −2,59…−1,32) và CapCut (7 ô, 770 tin, −1,79…−0,69) có nhiều ô hơn.
 
-[TODO: Hiếu tự viết nhận xét và kết luận Q5]
+**Nhận xét.** Kỹ năng phổ biến nhất (Excel, MISA, AutoCAD) là yêu cầu nền, chưa phải kỹ năng gắn với lương cao. SQL, Python và JavaScript gắn với lương đăng tuyển cao hơn khi so trong cùng ngành. Khi cố định thêm kinh nghiệm, kết luận này chỉ còn đứng được cho tin CNTT. Canva và CapCut âm vì thường đi với vị trí nội dung cấp thấp trong Marketing, không có nghĩa kỹ năng làm giảm lương. Regex mới nhận diện kỹ năng ở 58,9% tin, nên chênh lệch có thể bị ước lượng thấp đi.
 
 ### Q6 — Dự đoán lương (Hiếu)
 | Mô hình | MAE (triệu) | RMSE | R² |
@@ -96,7 +96,7 @@ Biểu đồ `q2_salary_by_experience.png` ghi cỡ mẫu của cả năm bậc 
 - Từ khoá tăng lương: "trưởng phòng", "trưởng", "manager", "giám đốc", "kế toán trưởng"; giảm lương: "thực tập", "tập sinh", "intern", "ctv".
 - 0,6% tin ghi mức lương ngay trong văn bản (vd. "thu nhập upto 20 triệu") — trong 5.128 tin test không nhắc số tiền, Ridge MAE đạt 3,937 triệu/tháng. Tám sai số lớn nhất đều là dự đoán thấp, gồm các vị trí kinh doanh/BĐS, quản lý và bác sĩ.
 
-[TODO: Hiếu tự viết nhận xét và kết luận Q6]
+**Nhận xét.** Văn bản tin tuyển dụng đủ để ước lượng mức tham chiếu: Ridge giảm 31% MAE so với baseline mà không dùng cột lương và không có văn bản trùng giữa train và test. Mô hình chủ yếu học cấp bậc vị trí từ văn bản. Sai số tăng mạnh ở tin lương cao (MAE khoảng 10 triệu ở khoảng 25–50 triệu), nên chỉ nên dùng cho vị trí phổ thông. Mô hình chưa được kiểm định trên tin "Thoả thuận"; Q3 cho thấy nhóm này nghiêng về TP.HCM và về các tin yêu cầu nhiều kinh nghiệm, đúng vùng mô hình dự đoán thấp.
 
 ## §3.5 Tổng kết và phản tư
 
@@ -136,11 +136,11 @@ Ban đầu, mình thử tách Đà Nẵng thành một nhóm riêng vì muốn x
 
 #### Hiếu · 24127169
 
-[TODO: Tự viết bởi Hiếu]
+Khó nhất với mình là quyết định nên tin con số nào. Ở Q5, khi cố định thêm kinh nghiệm, SQL, Python và JavaScript vẫn giữ dấu dương nên lúc đầu mình định viết là kết quả vững. Khi liệt kê các ô thật sự được dùng, mình thấy cả ba chỉ dựa trên hai ô CNTT với 65–136 tin, nên mình thêm bảng cỡ mẫu và thu hẹp kết luận về tin CNTT. Ở Q6, mình phải tự trả lời câu hỏi mô hình có "nhìn trộm" lương không: kiểm tra văn bản trùng giữa train và test, rồi bỏ các tin có ghi số tiền trong văn bản để xem MAE thay đổi bao nhiêu.
 
-- Khó khăn cá nhân và cách xử lý:
-- Bài học rút ra:
-- Cách dùng LLM, phần đã tự kiểm chứng hoặc viết lại:
+Bài học rút ra là kết quả giữ dấu chưa chắc đã vững; cần xem ước lượng dựa trên bao nhiêu dữ liệu. Với mô hình, MAE tổng thể che mất việc sai số ở tin lương cao lớn gấp nhiều lần tin phổ thông, nên phân tích sai số theo khoảng lương quan trọng không kém con số MAE.
+
+Mình dùng Claude Code để dựng pipeline, sinh notebook, chạy lại kiểm tra cỡ mẫu và soạn nháp nhận xét. Mình đối chiếu từng số trong kết luận với đầu ra notebook 07–08. Khi chạy lại, MAE của HGB ra 4,229 thay vì 4,213 dù mã không đổi, nên mình cập nhật báo cáo và slide theo lần chạy mới và ghi lại điểm này.
 
 ## 5. Tái lập
 

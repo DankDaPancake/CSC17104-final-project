@@ -619,7 +619,15 @@ print(f"- Thấp nhất: {fmt(pp.index[-1])}.")
 """),
 ("md", """## Kết luận
 
-[TODO: Hiếu tự viết nhận xét và kết luận Q5]"""),
+Các kỹ năng được yêu cầu nhiều nhất là kỹ năng văn phòng và công cụ chuyên ngành: Excel/tin học văn phòng, phần mềm kế toán/MISA và AutoCAD. Đây là yêu cầu nền của nhiều vị trí, chưa phải kỹ năng gắn với lương cao.
+
+Khi so trong cùng ngành, kỹ năng dữ liệu và lập trình gắn với mức lương đăng tuyển cao hơn rõ nhất: SQL +7,2 triệu/tháng, Python +6,2 và JavaScript +5,5, cả ba có CI95 hoàn toàn dương. Phải so trong cùng ngành vì 65–77% tin yêu cầu các kỹ năng này thuộc CNTT, ngành vốn đăng lương cao hơn. So thô sẽ gộp chênh lệch giữa các ngành vào chênh lệch của kỹ năng.
+
+Khi cố định thêm bậc kinh nghiệm, ba kỹ năng vẫn dương (+4,70; +5,80; +3,11 triệu ở ngưỡng 20 tin mỗi phía). Tuy nhiên, ước lượng chỉ còn dựa trên hai ô CNTT (1–2 năm và 3–5 năm) với 65–136 tin có kỹ năng, và CI95 rộng hơn. Cận dưới của JavaScript chỉ còn 0,09. Kết luận chắc chắn hơn là: trong tin CNTT cùng bậc kinh nghiệm, tin yêu cầu SQL hoặc Python đăng lương cao hơn. Với các ngành khác, dữ liệu chưa đủ để khẳng định.
+
+Canva và CapCut có chênh lệch âm ở cả hai cách so. Hai kỹ năng này tập trung ở Marketing/Truyền thông, gần như không xuất hiện trong tin CNTT, và vẫn âm khi so cùng ngành và cùng bậc kinh nghiệm. Có thể chúng thường đi với các vị trí sản xuất nội dung cấp thấp trong ngành. Chênh lệch âm phản ánh loại vị trí thường ghi các công cụ này, không có nghĩa biết Canva làm giảm lương.
+
+Đây là liên hệ trong mẫu tin đăng, không phải quan hệ nhân quả. Regex chỉ nhận diện được ít nhất một nhóm kỹ năng ở 58,9% tin, trong khi 87,3% tin có liệt kê kỹ năng. Tin chưa gắn nhãn bị xếp vào nhóm "không có kỹ năng", nên chênh lệch có thể bị ước lượng thấp đi. Sau kỹ năng, Q6 dùng toàn bộ nội dung tin để thử dự đoán mức lương."""),
 ("md", LIMIT + "\nChênh lệch là **tương quan**, không phải nhân quả."),
 ])
 print("built 03-07")

@@ -168,7 +168,15 @@ print(f"- Ngành khó dự đoán nhất: {mae_cat.index[-1]} (sai số trung v�
 """),
 ("md", """## 6. Kết luận
 
-[TODO: Hiếu tự viết nhận xét và kết luận Q6]"""),
+Nội dung tin tuyển dụng đủ để ước lượng mức lương đăng tuyển ở mức tham khảo. Ridge trên thuộc tính và văn bản đạt MAE 3,99 triệu/tháng trên tập test, giảm 31% so với baseline trung vị (5,76), với R² 0,33. HGB kém hơn (MAE 4,23). Một giải thích có thể là SVD 40 chiều nén mất các từ khoá cụ thể mà Ridge dùng trực tiếp; nhóm chưa kiểm tra giả thuyết này.
+
+Kết quả này không đến từ rò rỉ. Mô hình không dùng cột lương nào. Tin đăng lại có văn bản giống hệt nằm cùng một phía, nên không có văn bản nào trùng giữa train và test. Siêu tham số và mô hình được chọn bằng GroupKFold trên train trước khi mở test. Khi bỏ 25 tin test có ghi số tiền trong văn bản, MAE gần như không đổi (3,94).
+
+Văn bản là tín hiệu mạnh nhất, sau đó là số tháng kinh nghiệm. Các từ chỉ cấp bậc như "trưởng phòng", "manager", "giám đốc" kéo dự đoán lên, còn "thực tập", "intern", "ctv" kéo xuống. Ngành và địa điểm gần như không làm tăng sai số khi bị xáo trộn, một phần vì văn bản đã chứa thông tin về ngành. Tín hiệu chính mô hình học được là cấp bậc của vị trí.
+
+Sai số tăng mạnh theo mức lương. Với tin dưới 15 triệu, MAE khoảng 2,2–2,5 triệu; từ 15 đến dưới 25 triệu là 3,4; từ 25 đến 50 triệu là 10. Với 59 tin trên 50 triệu, sai số có dấu trung vị là −41 triệu. Tám sai số lớn nhất đều là dự đoán thấp, phần lớn là tin kinh doanh/BĐS và quản lý. Tin lương cao hiếm, và mục tiêu log kéo dự đoán về giữa. Lương sales có thể gộp hoa hồng, nên văn bản tin không đủ để nhận ra.
+
+Với ứng viên, mô hình phù hợp để ước lượng mức tham chiếu cho vị trí phổ thông dưới 15 triệu, dùng thận trọng ở khoảng 15–25 triệu, chưa nên dùng cho vị trí quản lý hoặc lương cao. Mô hình chỉ được kiểm định trên tin công bố lương. Áp cho tin "Thoả thuận" có thể lệch, vì Q3 cho thấy nhóm tin này khác biệt có hệ thống: tỷ lệ thoả thuận cao hơn ở TP.HCM và ở các tin yêu cầu nhiều kinh nghiệm, chính là vùng lương mà mô hình đã dự đoán thấp."""),
 ("md", """
 **Hạn chế:** lương là **lương đăng tuyển** (trung bình khoảng min–max); chỉ ~71% tin có lương nên mô hình không áp dụng
 cho tin "Thoả thuận" (có thể khác biệt hệ thống, xem Q3); văn bản tiếng Việt chưa tách từ (TF-IDF trên âm tiết + bigram).
