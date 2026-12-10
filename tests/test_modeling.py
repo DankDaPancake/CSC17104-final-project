@@ -1,10 +1,9 @@
 import numpy as np
 import pandas as pd
 import pytest
-from sklearn.model_selection import train_test_split
 
 from src.cleaning import CLEAN_PATH, load_clean
-from src.modeling import CAT_COLS, FORBIDDEN, NUM_COLS, TEXT_COL, evaluate, make_models, prepare_xy
+from src.modeling import CAT_COLS, FORBIDDEN, NUM_COLS, TEXT_COL, evaluate, group_train_test_split, make_models, prepare_xy
 
 
 @pytest.fixture(scope="module")
@@ -26,7 +25,7 @@ def test_prepare_xy_no_leakage(small_clean_df):
 
 def test_models_fit_and_evaluate(small_clean_df):
     X, y = prepare_xy(small_clean_df)
-    Xtr, Xte, ytr, yte = train_test_split(X, y, test_size=0.2, random_state=42)
+    Xtr, Xte, ytr, yte = group_train_test_split(X, y)
     res = evaluate(make_models(tfidf_min_df=2, svd_components=20), Xtr, Xte, ytr, yte)
     assert list(res.columns) == ["MAE", "RMSE", "R2"]
     assert set(res.index) == {"baseline", "ridge", "hgb"}
@@ -70,3 +69,20 @@ def test_group_split_keeps_identical_text_on_one_side():
     Xtr, Xte, ytr, yte = group_train_test_split(X, y, test_size=0.2)
     assert not set(Xtr[TEXT_COL]) & set(Xte[TEXT_COL])
     assert len(Xtr) + len(Xte) == 100 and len(Xte) > 0
+
+def test_evaluate_end_to_end_without_data_file(synthetic_clean_df):
+    X, y = prepare_xy(synthetic_clean_df)
+    split = group_train_test_split(X, y)
+    results = evaluate(make_models(tfidf_min_df=1, svd_components=5), *split)
+    assert results.shape == (3, 3)
+    assert np.isfinite(results.to_numpy()).all()
+
+
+def test_ridge_handles_missing_experience(synthetic_clean_df):
+    X, y = prepare_xy(synthetic_clean_df)
+    Xtr, Xte, ytr, _ = group_train_test_split(X, y)
+    Xtr, Xte = Xtr.copy(), Xte.copy()
+    Xtr.loc[Xtr.index[0], "experience_months"] = np.nan
+    Xte.loc[Xte.index[0], "experience_months"] = np.nan
+    ridge = make_models()["ridge"].fit(Xtr, ytr)
+    assert np.isfinite(ridge.predict(Xte)).all()

@@ -46,7 +46,7 @@ SKILL_GROUPS: dict[str, str] = {
     "Java": r"\bjava\b(?!script)",
     "JavaScript": r"javascript|\bjs\b|typescript",
     "React/Vue/Angular": r"react|vue|angular",
-    "Node.js": r"node",
+    "Node.js": r"\bnode(?:\.?js)?\b",
     ".NET/C#": r"\.net|c#",
     "PHP": r"\bphp\b",
     "Docker/Cloud": r"docker|kubernetes|\baws\b|azure|gcp",

@@ -35,3 +35,11 @@ def test_bare_ai_in_design_list_is_illustrator():
 
 def test_bare_ai_next_to_ps_is_illustrator():
     assert tag_items(["PS", "AI"], SKILL_GROUPS) == ["Illustrator"]
+
+
+def test_node_skill_word_boundaries():
+    from src.taxonomy import SKILL_GROUPS, tag_items
+
+    assert "Node.js" in tag_items(["NodeJS"], SKILL_GROUPS)
+    assert "Node.js" in tag_items(["Node.js"], SKILL_GROUPS)
+    assert "Node.js" not in tag_items(["anode", "nodes"], SKILL_GROUPS)

@@ -29,7 +29,7 @@ trình bày các quyết định làm sạch và kiểm tra kết quả trước
 import sys
 sys.path.insert(0, "..")
 import pandas as pd
-from src.cleaning import RAW_PATH, CLEAN_PATH, clean, parse_salary_avg
+from src.cleaning import RAW_PATH, CLEAN_PATH, clean
 
 raw = pd.read_csv(RAW_PATH)
 print(f"Raw: {raw.shape[0]:,} rows x {raw.shape[1]} columns")
@@ -65,7 +65,12 @@ for col in ["experience_level", "region", "contract_group"]:
     display(df[col].value_counts().to_frame())
 """),
 ("code", """
-df[["salary_avg_num", "experience_months", "n_benefits", "n_technical_skills"]].describe().round(2)
+numeric = ["salary_avg_num", "experience_months", "n_benefits", "n_technical_skills"]
+published = df.loc[~df.salary_negotiable]
+valid = published.loc[~published.salary_outlier]
+print(f"Công bố lương: {len(df):,} → {len(published):,}; bỏ ngoại lai: {len(published):,} → {len(valid):,}")
+display(pd.concat({"Trước bỏ ngoại lai": published[numeric].describe(),
+                   "Sau bỏ ngoại lai": valid[numeric].describe()}).round(2))
 """),
 ("md", "## Lưu dữ liệu sạch"),
 ("code", """

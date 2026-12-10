@@ -1,5 +1,9 @@
 # Kế hoạch khởi động dự án — Phần việc của Đăng (21/11 – 24/11/2026)
 
+## Trạng thái giai đoạn 1 — đã bàn giao
+
+Khung repo, hồ sơ nguồn dữ liệu và notebook khám phá đã được bàn giao cho nhóm để thực hiện làm sạch và sáu câu hỏi. Xem [bàn giao cho Tiến](HANDOVER_TIEN.md) và [README](../README.md).
+
 - **Môn học:** CSC17104 – Lập trình cho Khoa học Dữ liệu
 - **Quy mô nhóm:** 3 thành viên (6 câu hỏi nghiên cứu, mỗi người 2 câu, ít nhất 1 câu ML)
 - **Deadline đồ án:** 15/12/2026
