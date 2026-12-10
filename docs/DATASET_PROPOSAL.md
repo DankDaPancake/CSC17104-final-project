@@ -10,7 +10,8 @@
   - Bài báo: https://aclanthology.org/2026.lrec-1.501/
   - Mã nguồn: https://github.com/VinNLP/VietJobs
   - Dữ liệu: https://huggingface.co/datasets/dinhieufam/VietJobs (`VietJobs.csv`, ~103 MB)
-- **Giấy phép:** mã nguồn MIT; bài báo CC BY 4.0. **Trang dataset trên Hugging Face không ghi giấy phép riêng** — nhóm sử dụng cho mục đích học tập, không phân phối lại dữ liệu (không commit lên Git), và trích dẫn bài báo đầy đủ.
+- **Thu thập:** §3.1 bài LREC ghi tháng 7/2025, sử dụng Crawl4AI và trích xuất các trường với GPT-4o và Gemini 2.5. README của tác giả ghi khoảng dữ liệu tháng 7–10/2025. CSV không có cột ngày đăng để đối chiếu hai thông tin này.
+- **Giấy phép và phạm vi sử dụng:** repo tác giả ghi MIT, bản arXiv ghi CC BY 4.0. Trang phát hành CSV chưa ghi giấy phép riêng và đề xuất thêm metadata MIT vẫn đang mở. Giảng viên đã duyệt lựa chọn VietJobs cho đồ án. Nhóm chưa có xác nhận riêng về quyền sử dụng CSV cho mục đích giáo dục. Nhóm trích dẫn nguồn và giữ CSV/Parquet ngoài Git. [Trang phát hành CSV](https://huggingface.co/datasets/dinhieufam/VietJobs) · [Đề xuất thêm metadata MIT](https://huggingface.co/datasets/dinhieufam/VietJobs/discussions/2)
 
 ## 2. Quy mô & cấu trúc
 **48.092 dòng × 18 cột** (đạt yêu cầu ≥ 3.000 dòng, ≥ 10 cột). Sau làm sạch (chỉ Việt Nam, bỏ tin đăng trùng): 36.457 dòng.
@@ -27,7 +28,7 @@
 | # | Người | Câu hỏi |
 |---|---|---|
 | Q1 | Đăng | Lương khác nhau thế nào theo vùng (Hà Nội / TP.HCM / tỉnh khác) và theo ngành? |
-| Q2 | Đăng | Mỗi năm kinh nghiệm làm tăng lương bao nhiêu, và mức tăng có khác giữa các ngành? |
+| Q2 | Đăng | Lương đăng tuyển chênh lệch thế nào theo kinh nghiệm yêu cầu và ngành? |
 | Q3 | Tiến | Tin để lương "Thoả thuận" tập trung ở ngành / mức kinh nghiệm / vùng nào? |
 | Q4 | Tiến | Phúc lợi nào phổ biến nhất; lương cao có đi kèm nhiều phúc lợi hơn không? |
 | Q5 | Hiếu | Kỹ năng nào được tuyển nhiều nhất theo ngành; kỹ năng nào gắn với lương cao hơn? |

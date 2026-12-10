@@ -1,9 +1,11 @@
 """Q6 — Dự đoán lương đăng tuyển (log triệu VND/tháng).
 
-Quy tắc chống rò rỉ: không dùng bất kỳ cột lương nào làm feature (xem FORBIDDEN);
-mọi bộ biến đổi (TF-IDF, scaler, SVD) nằm trong Pipeline nên chỉ fit trên tập train.
+Loại cột lương và che số tiền trong văn bản trước khi chia nhóm.
+Các bộ biến đổi cần fit nằm trong Pipeline và chỉ học từ phần huấn luyện.
 """
 from __future__ import annotations
+
+import re
 
 import numpy as np
 import pandas as pd
@@ -26,12 +28,27 @@ FORBIDDEN = {
 CAT_COLS = ["category", "region", "experience_level", "contract_group"]
 NUM_COLS = ["experience_months", "n_benefits", "n_technical_skills"]
 TEXT_COL = "text"
+CONTRACT_TYPES = {"Toàn thời gian", "Bán thời gian", "Thực tập"}
+_AMOUNT = r"\d+(?:[.,]\d+)*"
+_CURRENCY = r"(?:triệu(?:\s*(?:đồng|vnđ|vnd))?|t[ỷỉ](?:\s*(?:đồng|vnđ|vnd))?|tr|nghìn|ngàn|vnđ|vnd|đồng|đ|usd|₫|\$)"
+_RANGE = r"(?:[-–—~]|đến|tới|to)"
+SALARY_AMOUNT_PATTERN = re.compile(
+    rf"(?<!\w)(?:"
+    rf"{_AMOUNT}(?:\s*{_CURRENCY})?\s*{_RANGE}\s*{_AMOUNT}\s*{_CURRENCY}"
+    rf"|{_AMOUNT}\s*{_CURRENCY}"
+    rf"|(?:\$|usd|vnd|vnđ|₫)\s*{_AMOUNT}(?:\s*{_RANGE}\s*{_AMOUNT})?"
+    rf")(?!\w)",
+    re.IGNORECASE,
+)
 
 
 def prepare_xy(df: pd.DataFrame) -> tuple[pd.DataFrame, pd.Series]:
     """Lọc tin có lương hợp lệ; X = thuộc tính + văn bản (tên việc + yêu cầu); y = log(lương)."""
     d = df[~df["salary_negotiable"] & ~df["salary_outlier"]].copy()
-    d[TEXT_COL] = d["job_title"].fillna("") + " . " + d["requirements_text"].fillna("")
+    text = d["job_title"].fillna("") + " . " + d["requirements_text"].fillna("")
+    masked_text = text.str.replace(SALARY_AMOUNT_PATTERN, " ", regex=True)
+    d[TEXT_COL] = masked_text.str.replace(r"\s+", " ", regex=True).str.strip()
+    d["contract_group"] = d["contract_type"].where(d["contract_type"].isin(CONTRACT_TYPES), "Khác")
     X = d[CAT_COLS + NUM_COLS + [TEXT_COL]].copy()
     for c in CAT_COLS:
         X[c] = X[c].astype(str)
