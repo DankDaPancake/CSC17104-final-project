@@ -245,7 +245,7 @@ print(f"- R² tổng thể ≈ {growth.loc['Toàn bộ', 'R²']:.2f}: kinh nghi�
 """),
 ("md", """## 3. Kết luận
 
-Tóm lại, các tin yêu cầu nhiều kinh nghiệm hơn thường đăng mức lương cao hơn, với mức chênh lệch khác nhau giữa các ngành. Dữ liệu chỉ cho phép so sánh giữa các tin tuyển dụng trong cùng giai đoạn. Để đánh giá mức tăng lương của một cá nhân, cần theo dõi lương của người đó theo thời gian. Sau yếu tố kinh nghiệm, Q5 sẽ tìm hiểu những kỹ năng nào gắn với mức lương cao hơn trong cùng một ngành và cùng bậc kinh nghiệm."""),
+Tóm lại, các tin yêu cầu nhiều kinh nghiệm hơn thường đăng mức lương cao hơn, với mức chênh lệch khác nhau giữa các ngành. Dữ liệu chỉ cho phép so sánh giữa các tin tuyển dụng trong cùng giai đoạn. Để đánh giá mức tăng lương của một cá nhân, cần theo dõi lương của người đó theo thời gian. Sau yếu tố kinh nghiệm, Q5 sẽ tìm hiểu những kỹ năng nào gắn với mức lương cao hơn khi so trong cùng một ngành, rồi kiểm tra lại khi cố định thêm bậc kinh nghiệm."""),
 ])
 
 # ---------------- Q3 ----------------
@@ -487,6 +487,7 @@ build("notebooks/07_q5_skills.ipynb", [
 **Phương pháp:** `technical_skills` là văn bản tự do (~29.000 cách viết) → gom về 32 nhóm kỹ năng bằng regex
 (`src/taxonomy.py`). Đếm theo ngành; với mỗi kỹ năng có ≥ 100 tin có lương: so sánh trung vị lương **trong cùng ngành**
 (có vs không có kỹ năng) rồi lấy trung bình có trọng số — tránh nhầm "kỹ năng IT lương cao" chỉ vì ngành IT lương cao.
+Sau đó kiểm tra độ nhạy khi so trong cùng **ngành × bậc kinh nghiệm**, ghi rõ số ô và số tin còn lại.
 
 **Tiêu chí chiều sâu:** D2 (explode), D3 (nhóm kỹ năng từ văn bản), D4 (kiểm soát ngành và kinh nghiệm), D5 (CI bootstrap), D6 (độ nhạy theo ngưỡng hỗ trợ).
 """),
@@ -574,9 +575,37 @@ for support in [10, 20]:
     estimate = focus[f"điều chỉnh ≥{support}"]
     stable = estimate.notna() & np.sign(estimate).eq(np.sign(focus["trong ngành"]))
     print(f"Ngưỡng {support}: {stable.sum()}/{len(focus)} kỹ năng đối chiếu giữ dấu.")
-
 """),
-("md", "## Kết luận"),
+("md", """### Cỡ mẫu của ước lượng ngành × kinh nghiệm
+
+Ước lượng ở ngưỡng 20 chỉ dùng các ô ngành × bậc kinh nghiệm có ít nhất 20 tin mỗi phía. Bảng dưới ghi các ô đó,
+số tin **có** kỹ năng trong các ô và CI95 bootstrap (lấy lại mẫu trong từng ô, 300 lần)."""),
+("code", """
+rows = []
+rng = np.random.default_rng(42)
+for skill in focus.index:
+    tagged = s.assign(has=s.skill_tags.map(lambda t: skill in t))
+    cells = []
+    for key, g in tagged.groupby(["cat", "experience_level"], observed=True):
+        a = g.loc[g.has, "salary_avg_num"].to_numpy()
+        b = g.loc[~g.has, "salary_avg_num"].to_numpy()
+        if len(a) >= 20 and len(b) >= 20:
+            cells.append((key, a, b))
+    weights = [len(a) for _, a, _ in cells]
+    point = np.average([np.median(a) - np.median(b) for _, a, b in cells], weights=weights)
+    boots = [np.average([np.median(rng.choice(a, len(a))) - np.median(rng.choice(b, len(b)))
+                         for _, a, b in cells], weights=weights) for _ in range(300)]
+    lo, hi = np.percentile(boots, [2.5, 97.5])
+    rows.append({"kỹ năng": skill, "điều chỉnh ≥20": point, "CI95 thấp": lo, "CI95 cao": hi,
+                 "số ô": len(cells), "tin có kỹ năng": int(sum(weights)),
+                 "tin có kỹ năng (toàn mẫu)": int(tagged.has.sum()),
+                 "các ô": "; ".join(f"{c} · {e}" for (c, e), _, _ in cells)})
+support20 = pd.DataFrame(rows).set_index("kỹ năng")
+display(support20.round(2))
+"""),
+("md", """SQL, Python và JavaScript chỉ còn hai ô CNTT (1–2 năm và 3–5 năm) ở ngưỡng 20. Ước lượng của ba kỹ năng này vì vậy chỉ mô tả
+tin CNTT, dựa trên khoảng 60–140 tin có kỹ năng, nên CI95 rộng hơn ước lượng trong ngành."""),
+("md", "### Đối chiếu số liệu Q5"),
 ("code", """
 overall_top = ex["skill_tags"].value_counts()
 print(f"- Kỹ năng được yêu cầu nhiều nhất: {', '.join(overall_top.index[:3])}.")
@@ -588,6 +617,9 @@ sig = pp[pp["CI95 thấp"] > 0].index.tolist()
 print(f"- Kỹ năng có CI95 hoàn toàn > 0: {', '.join(sig) if sig else 'không có'}.")
 print(f"- Thấp nhất: {fmt(pp.index[-1])}.")
 """),
-("md", LIMIT + "\nChênh lệch là **tương quan**, không phải nhân quả." + AUTO),
+("md", """## Kết luận
+
+[TODO: Hiếu tự viết nhận xét và kết luận Q5]"""),
+("md", LIMIT + "\nChênh lệch là **tương quan**, không phải nhân quả."),
 ])
 print("built 03-07")

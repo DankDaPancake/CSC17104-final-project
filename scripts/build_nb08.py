@@ -156,7 +156,7 @@ print(f"{(worst.error < 0).sum()}/{len(worst)} ví dụ bị dự đoán thấp.
       "Tin lương rất cao ít gặp, trong khi mục tiêu log giảm ảnh hưởng của chúng trong huấn luyện. "
       "Các ví dụ gồm tin sales/BĐS (có thể gộp hoa hồng), quản lý chỉ yêu cầu 1–2 năm và bác sĩ chuyên khoa (tín hiệu chuyên môn hiếm).")
 """),
-("md", "## 6. Kết luận"),
+("md", "### Đối chiếu số liệu Q6"),
 ("code", """
 b, m = results.loc["baseline"], results.loc[best_name]
 print(f"- Mô hình chọn theo CV: {best_name} — MAE {m.MAE:.2f} triệu, R² {m.R2:.2f} "
@@ -166,11 +166,12 @@ if m.MAE >= b.MAE:
 print(f"- Feature quan trọng nhất (Ridge): {', '.join(importance['ridge'].nlargest(3).index)}.")
 print(f"- Ngành khó dự đoán nhất: {mae_cat.index[-1]} (sai số trung vị {mae_cat.iloc[-1]:.1f} triệu).")
 """),
+("md", """## 6. Kết luận
+
+[TODO: Hiếu tự viết nhận xét và kết luận Q6]"""),
 ("md", """
 **Hạn chế:** lương là **lương đăng tuyển** (trung bình khoảng min–max); chỉ ~71% tin có lương nên mô hình không áp dụng
 cho tin "Thoả thuận" (có thể khác biệt hệ thống, xem Q3); văn bản tiếng Việt chưa tách từ (TF-IDF trên âm tiết + bigram).
-
-*Nhận xét được sinh tự động từ số liệu — thành viên phụ trách cần đọc lại và diễn giải bằng lời của mình.*
 """),
 ])
 print("built 08")
