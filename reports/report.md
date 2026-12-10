@@ -6,8 +6,7 @@
   - Trần Minh Tiến — `24127130` (Q3, Q4)
   - Trương Lê Trung Hiếu — `24127169` (Q5, Q6 ML)
 
-> **Bản nháp sinh tự động (25/11/2026)** từ kết quả notebook 01–09. Mỗi thành viên cần viết lại phần nhận xét
-> của câu hỏi mình phụ trách bằng lời của mình và kiểm tra số liệu.
+> Báo cáo tổng hợp kết quả từ notebook 01–09. Xem [nhật ký sử dụng LLM](../LLM_USAGE.md) để biết các phần có hỗ trợ.
 
 ## 1. Dữ liệu
 - **Nguồn:** VietJobs (Pham Dinh, Nguyen Huy & El-Haj, LREC 2026) — 48.092 tin tuyển dụng TopCV năm 2025, 18 cột.
@@ -128,13 +127,19 @@ Ban đầu, mình thử tách Đà Nẵng thành một nhóm riêng vì muốn x
 
 #### Tiến · 24127130
 
-[TODO: Tự viết bởi Tiến]
+**Phần đã làm.** Q3 (tin để lương "Thoả thuận") và Q4 (phúc lợi): tỉ lệ theo nhóm có cỡ mẫu và khoảng tin cậy, odds ratio điều chỉnh cho Q3, so sánh theo nhóm lương và kiểm tra độ nhạy cho Q4, nhận xét và kết luận, đồng bộ notebook, báo cáo, slide.
 
-Tiến có [bản nháp phản tư](../docs/PHAN_TU_TIEN.md) để rà soát trước khi đưa vào bản nộp.
+**Điều học được.**
+- Một p-value rất nhỏ không có nghĩa là hiệu ứng lớn: với 36.457 tin, gần như mọi khác biệt đều "có ý nghĩa" (p < 0,05), nên phải đọc độ lớn (Cramér's V ≈ 0,07–0,15, ρ = 0,14).
+- Odds ratio không phải tỉ số xác suất. Khi tỉ lệ nền ~29%, OR thô 6,3 của nhóm "trên 5 năm" ứng với xác suất chỉ gấp ~2,7 lần.
+- Cỡ mẫu từng nhóm quyết định mức tin cậy: nhóm "trên 5 năm" (188 tin) cho CI rất rộng, nên chỉ nên diễn giải định tính.
+- Việc 29% tin giấu lương không ngẫu nhiên có thể làm lệch Q1/Q2: mẫu có lương nghiêng về Hà Nội và các vị trí ít kinh nghiệm.
 
-- Khó khăn cá nhân và cách xử lý:
-- Bài học rút ra:
-- Cách dùng LLM, phần đã tự kiểm chứng hoặc viết lại:
+**Khó khăn / sai sót.** Bản nháp ban đầu chỉ có tỉ lệ thô và kiểm định chi-square; chưa kiểm soát các biến gây nhiễu và chưa có cỡ mẫu/CI. Việc bổ sung hồi quy đa biến cho thấy kết luận về vùng không đổi, còn hiệu ứng của thực tập mạnh hơn sau điều chỉnh.
+
+**Còn hạn chế.** Phúc lợi được nhận diện bằng regex; lương là lương đăng tuyển trên một nền tảng; mọi kết quả là tương quan.
+
+**Sử dụng LLM.** Xem [LLM_USAGE.md](../LLM_USAGE.md). Tôi kiểm tra từng số liệu trong nhận xét với output notebook.
 
 #### Hiếu · 24127169
 
