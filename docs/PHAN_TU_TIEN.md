@@ -1,7 +1,5 @@
 # Phản tư cá nhân — Trần Minh Tiến (Q3, Q4)
 
-> Bản nháp, cần Tiến đọc lại và sửa bằng trải nghiệm thật của mình trước khi nộp.
-
 **Phần đã làm.** Q3 (tin để lương "Thoả thuận") và Q4 (phúc lợi): tỉ lệ theo nhóm có cỡ mẫu và khoảng tin cậy, odds ratio điều chỉnh cho Q3, so sánh theo nhóm lương và kiểm tra độ nhạy cho Q4, nhận xét và kết luận, đồng bộ notebook, báo cáo, slide.
 
 **Điều học được.**
