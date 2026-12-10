@@ -35,6 +35,11 @@ nên nếu việc giấu lương không ngẫu nhiên thì kết quả Q1 có th
 3. **Hồi quy logistic đa biến** (4 biến cùng lúc) → odds ratio (OR) điều chỉnh, để biết biến nào còn liên hệ khi các biến khác được giữ cố định.
 4. Kiểm tra độ nhạy và đối chiếu với Q1.
 """),
+("md", """
+## §3.4 Tiền xử lý
+Dùng toàn bộ tin sạch để giữ cả tin có lương và tin thỏa thuận. Khi hồi quy, giữ các tin có bậc
+kinh nghiệm xác định. Mẫu độ nhạy lần lượt giới hạn loại hợp đồng, bậc kinh nghiệm và cỡ mẫu ngành.
+"""),
 ("code", SETUP),
 ("code", """
 import statsmodels.formula.api as smf
@@ -109,6 +114,7 @@ Vì vậy bên dưới có thêm **xác suất dự đoán điều chỉnh** (tr
 ("code", """
 REF = {"experience_level": "Không yêu cầu", "region": "Hà Nội", "contract_group": "Toàn thời gian", "cat": "CNTT"}
 d = df[df.experience_level != "Không rõ"].copy()
+print(f"Hồi quy, giữ tin có bậc kinh nghiệm xác định: {len(df):,} → {len(d):,}")
 d["y"] = d["salary_negotiable"].astype(int)
 for c in REF:
     d[c] = pd.Categorical(d[c].astype(str))
@@ -167,7 +173,12 @@ Các nhóm kinh nghiệm/hợp đồng rất nhỏ (xem cột `n` ở mục 2) c
 """),
 ("code", """
 big_cats = d["cat"].value_counts()[lambda s: s >= 500].index
-d2 = d[(d.contract_group == "Toàn thời gian") & (d.experience_level != "Trên 5 năm") & d["cat"].isin(big_cats)].copy()
+full_time = d[d.contract_group == "Toàn thời gian"]
+experience_sample = full_time[full_time.experience_level != "Trên 5 năm"]
+d2 = experience_sample[experience_sample["cat"].isin(big_cats)].copy()
+print(f"Chỉ tin toàn thời gian: {len(d):,} → {len(full_time):,}")
+print(f"Bỏ nhóm trên 5 năm: {len(full_time):,} → {len(experience_sample):,}")
+print(f"Giữ ngành có ít nhất 500 tin trong mẫu hồi quy đầy đủ: {len(experience_sample):,} → {len(d2):,}")
 for c in REF:
     d2[c] = d2[c].cat.remove_unused_categories()
 m2 = fit(d2, ["experience_level", "region", "cat"])
@@ -208,11 +219,19 @@ build("notebooks/06_q4_benefits.ipynb", [
 # Q4. Phúc lợi nào phổ biến nhất? Lương cao có đi kèm nhiều phúc lợi hơn?
 **Người phụ trách:** Tiến
 
+**Động lực:** Người tìm việc có thể đối chiếu gói phúc lợi trên tin tuyển dụng với các tin ở mức lương tương tự.
+
 **Phương pháp:** phúc lợi là văn bản tự do (~73.000 cách viết) → gom về 16 nhóm chuẩn bằng regex (`src/taxonomy.py`, có test).
 1. Tỉ lệ tin có từng nhóm phúc lợi **kèm CI95** và cỡ mẫu.
 2. So sánh **từng nhóm phúc lợi** giữa nhóm lương cao nhất (Q4) và thấp nhất (Q1) của tứ phân vị lương: hiệu tỉ lệ, CI95, p đã hiệu chỉnh Holm.
 3. Tương quan Spearman giữa **số** nhóm phúc lợi và lương, CI95 bootstrap.
 4. **Kiểm tra độ nhạy**: đổi cách đếm phúc lợi, đổi cách chia nhóm lương, kiểm soát ngành/kinh nghiệm/vùng.
+"""),
+("md", """
+## §3.4 Tiền xử lý
+Gom các cách viết phúc lợi để mỗi tin được đếm tối đa một lần cho mỗi nhóm. Mức phổ biến được tính trên
+toàn bộ tin sạch. Phần so sánh theo lương chỉ giữ tin có lương hợp lệ và ghi số tin ở từng nhóm lương.
+Các phép kiểm tra độ nhạy ghi số tin còn lại khi thay đổi điều kiện lọc.
 """),
 ("code", SETUP),
 ("code", """
@@ -302,17 +321,21 @@ Thử từng khả năng:
 sens = {"Cơ sở: số nhóm phúc lợi (regex), toàn mẫu": rho}
 sens["Đếm phúc lợi thô (n_benefits) thay vì nhóm chuẩn"] = spearmanr(s["n_benefits"], s["salary_avg_num"])[0]
 sub = s[s.n_benefit_groups > 0]
+print(f"Giữ tin nhận diện được ít nhất 1 nhóm phúc lợi: {len(s):,} → {len(sub):,}")
 sens["Bỏ tin không nhận diện được nhóm phúc lợi nào"] = spearmanr(sub["n_benefit_groups"], sub["salary_avg_num"])[0]
 sub3 = s[s.n_benefit_groups >= 3]
+print(f"Giữ tin có ít nhất 3 nhóm phúc lợi: {len(s):,} → {len(sub3):,}")
 sens["Chỉ tin có ≥ 3 nhóm phúc lợi"] = spearmanr(sub3["n_benefit_groups"], sub3["salary_avg_num"])[0]
 # trong từng ngành (≥ 100 tin có lương), rồi lấy trung bình có trọng số
 within = pd.Series({c: spearmanr(g["n_benefit_groups"], g["salary_avg_num"])[0] for c, g in s.groupby("cat") if len(g) >= 100})
 w = s.groupby("cat").size().reindex(within.index)
+print(f"Giữ ngành có ít nhất 100 tin: {len(s):,} → {int(w.sum()):,}")
 sens[f"Trong từng ngành (TB có trọng số; khoảng {within.min():.2f}…{within.max():.2f})"] = np.average(within, weights=w)
 display(pd.Series(sens, name="Spearman ρ").round(3).to_frame())
 
 # Chia 3 nhóm lương thay vì 4: các phúc lợi chênh nhiều nhất ở cách chia 4 nhóm còn chênh không?
 t = pd.qcut(s["salary_avg_num"], 3, labels=["thấp", "giữa", "cao"])
+display(t.value_counts(sort=False).rename("Số tin theo nhóm lương"))
 d3 = onehot.groupby(t, observed=True).mean().T * 100
 d3["chênh cao − thấp (3 nhóm)"] = d3["cao"] - d3["thấp"]
 top_q4 = diff["chênh (điểm %)"].abs().sort_values(ascending=False).index[:3]
@@ -321,6 +344,7 @@ display(diff.loc[top_q4, ["chênh (điểm %)"]].rename(columns={"chênh (điể
 ("code", """
 # Kiểm soát ngành + kinh nghiệm + vùng: mỗi nhóm phúc lợi tăng thêm 1 → lương đăng tuyển thay đổi bao nhiêu %?
 s2 = s[s.experience_level != "Không rõ"].copy()
+print(f"Hồi quy, giữ tin có bậc kinh nghiệm xác định: {len(s):,} → {len(s2):,}")
 s2["experience_level"] = s2["experience_level"].astype(str)  # bỏ mức "Không rõ" rỗng (gây ma trận suy biến)
 s2["log_sal"] = np.log(s2["salary_avg_num"])
 m_raw = smf.ols("log_sal ~ n_benefit_groups", s2).fit(cov_type="HC3")

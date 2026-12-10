@@ -62,6 +62,27 @@ def test_leakage_guard_runs_without_data_file(synthetic_clean_df):
     assert np.allclose(np.exp(y), kept["salary_avg_num"])
 
 
+def test_prepare_xy_removes_compensation_before_grouping(synthetic_clean_df):
+    clean_df = synthetic_clean_df.iloc[2:4].copy()
+    clean_df["job_title"] = "Nhân viên bán hàng"
+    clean_df["requirements_text"] = [
+        "Thu nhập 20–30 triệu đồng/tháng, yêu cầu 2 năm và C++17",
+        "Thu nhập 25 triệu - 35 triệu đồng/tháng, yêu cầu 2 năm và C++17",
+    ]
+    X, _ = prepare_xy(clean_df)
+    assert X[TEXT_COL].nunique() == 1
+    text = X[TEXT_COL].iloc[0]
+    assert "20" not in text and "30" not in text and "triệu" not in text
+    assert "2 năm" in text and "C++17" in text
+
+
+def test_prepare_xy_normalizes_contract_without_global_counts(synthetic_clean_df):
+    clean_df = synthetic_clean_df.iloc[2:5].drop(columns="contract_group").copy()
+    clean_df["contract_type"] = ["Toàn thời gian", "Bán thời gian", "Cộng tác viên"]
+    X, _ = prepare_xy(clean_df)
+    assert X["contract_group"].tolist() == ["Toàn thời gian", "Bán thời gian", "Khác"]
+
+
 def test_group_split_keeps_identical_text_on_one_side():
     from src.modeling import group_train_test_split
     X = pd.DataFrame({TEXT_COL: ["a", "a", "b", "b", "c", "c", "d", "d", "e", "e"] * 10, "k": range(100)})

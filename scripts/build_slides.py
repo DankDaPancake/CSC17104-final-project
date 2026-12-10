@@ -1,7 +1,7 @@
 """Sinh slide PDF (16:9) từ hình trong reports/figures và số liệu trong report.
 
 Chạy SAU khi notebook 02–08 đã chạy: python scripts/build_slides.py
-Kết quả: slides.pdf — bản nháp, nhóm chỉnh sửa nội dung/lời thuyết trình.
+Kết quả: slides.pdf ở thư mục gốc của repository.
 """
 from pathlib import Path
 
@@ -76,13 +76,13 @@ def slides(count):
           "Canva và CapCut vẫn âm sau phân tầng",
           "Cố định kinh nghiệm: SQL, Python, JS chỉ còn 2 ô CNTT"]),
         ("figure", "Q6 — Hiếu · Dự đoán lương đăng tuyển", "q6_model_comparison.png",
-         ["MAE: Ridge 3,991 triệu; HGB 4,229 triệu",
-          "Baseline 5,760 triệu; Ridge giảm 31%",
-          "Chọn siêu tham số bằng GroupKFold",
+         ["MAE (triệu/tháng): Ridge 3,655, HGB 3,901",
+          "Baseline 5,349 triệu/tháng. Ridge giảm 32%",
+          "Che số tiền trước khi chia nhóm. Chọn mô hình qua GroupKFold",
           "0 nhóm văn bản trùng train/test"]),
         ("figure", "Q6 — Hiếu · Sai số theo mức lương", "q6_error_analysis.png",
-         ["MAE 59,00 triệu cho 59 tin trên 50 triệu",
-          "Sai số có dấu trung vị nhóm này: −41,08 triệu",
+         ["MAE 62,66 triệu/tháng cho 24 tin trên 50 triệu/tháng",
+          "Sai số có dấu trung vị: −41,99 triệu/tháng",
           "8 sai số lớn nhất đều dự đoán thấp"]),
         ("figure", "Q6 — Hiếu · Tín hiệu trong văn bản", "q6_ridge_coefficients.png",
          ["Permutation Ridge: văn bản quan trọng nhất",

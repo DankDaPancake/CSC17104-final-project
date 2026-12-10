@@ -10,7 +10,7 @@
 
 ## 1. Dữ liệu
 - **Nguồn:** VietJobs (Pham Dinh, Nguyen Huy & El-Haj, LREC 2026) — 48.092 tin tuyển dụng TopCV năm 2025, 18 cột.
-- **Giấy phép:** mã nguồn MIT, bài báo CC BY 4.0; trang dataset không ghi license → chỉ dùng cho học tập, không phân phối lại.
+- **Giấy phép:** mã nguồn MIT, bản arXiv CC BY 4.0. Giảng viên đã duyệt VietJobs cho đồ án. Quyền sử dụng tệp CSV cho mục đích giáo dục chưa có xác nhận riêng. Xem [đề xuất bộ dữ liệu](../docs/DATASET_PROPOSAL.md).
 
 ## 2. Làm sạch (`notebooks/02_cleaning.ipynb`, `src/cleaning.py`)
 | Bước | Số dòng | Bị loại |
@@ -23,7 +23,7 @@
 - Lương = **trung điểm thật** của khoảng trong chuỗi `salary` (cột `salary_avg` gốc làm tròn xuống, vd. 8,5–9,0 → 8); khoảng có một cận bằng 0 ("tới X") dùng cận còn lại.
 - Chuẩn hoá: kinh nghiệm → số tháng + 5 mức; địa điểm → tỉnh chính + 3 vùng (Hà Nội / TP.HCM / Khác); list kỹ năng/phúc lợi;
   phúc lợi (~73k cách viết) và kỹ năng (~29k) gom về 16 và 32 nhóm chuẩn bằng regex (`src/taxonomy.py`).
-- Logic làm sạch, gom nhóm và mô hình có 47 test tự động (`pytest`).
+- Logic làm sạch, gom nhóm và mô hình có 49 kiểm thử tự động (`pytest`).
 
 ## 3. Kết quả
 
@@ -59,7 +59,7 @@ Biểu đồ `q2_salary_by_experience.png` ghi cỡ mẫu của cả năm bậc 
 
 ### Q3 — Tin không công bố lương (Tiến)
 - 29,2% tin (10.637/36.457) để "Thoả thuận". Cao nhất ở "Nghề khác" (43,6%, n = 264) và CNTT (41,7%, n = 1.490); thấp nhất ở Giáo dục (23,9%, n = 983).
-- **Vùng:** Hà Nội 21,6% (CI95 20,9–22,2) so với TP.HCM 34,8% và tỉnh khác 36,0%. OR điều chỉnh (logistic đa biến) 2,01 và 2,19 so với Hà Nội, gần bằng OR thô → không do ngành/kinh nghiệm/hợp đồng.
+- **Vùng:** Hà Nội 21,6% (CI95 20,9–22,2) so với TP.HCM 34,8% và tỉnh khác 36,0%. Sau khi tính đến ngành, kinh nghiệm và hợp đồng, OR của TP.HCM và nhóm còn lại lần lượt là 2,01 và 2,19 so với Hà Nội.
 - **Kinh nghiệm:** Dưới 1 năm 14,6% → 1–2 năm 28,1% → 3–5 năm 40,6% → trên 5 năm 68,6%. Nhóm trên 5 năm chỉ có 188 tin (CI 61,7–74,8%; OR điều chỉnh 8,4, CI 6,1–11,6) — chỉ đọc định tính. OR là tỉ số odds, không phải tỉ số xác suất (OR thô 6,3 nhưng xác suất chỉ gấp ~2,7 lần).
 - **Hợp đồng:** thực tập 47,1% (n = 650) và bán thời gian 37,3% cao hơn toàn thời gian 28,5%; sau điều chỉnh OR của thực tập là 3,16.
 - Mọi biến đều liên hệ có ý nghĩa nhưng **yếu**: Cramér's V vùng 0,150, kinh nghiệm 0,147, ngành 0,089, hợp đồng 0,069; pseudo-R² mô hình đầy đủ chỉ 0,049. Bỏ các nhóm nhỏ và fit lại, OR gần như không đổi.
@@ -69,7 +69,7 @@ Biểu đồ `q2_salary_by_experience.png` ghi cỡ mẫu của cả năm bậc 
 - Phổ biến nhất: bảo hiểm bắt buộc (70,9%, CI95 70,4–71,3), du lịch/nghỉ mát (43,8%), lương/thưởng tháng 13 (40,7%).
 - So nhóm lương thấp nhất (≤ 10,5 triệu, n = 7.088) với cao nhất (≥ 17,75 triệu, n = 6.012) trên 16 nhóm phúc lợi: 13/16 nhóm có khác biệt (CI95 loại 0, còn p < 0,05 sau hiệu chỉnh Holm). Lớn nhất: thưởng KPI/doanh số +13,5 điểm % (CI +11,9…+15,2), du lịch +13,2; ngược chiều duy nhất: đào tạo −5,3 (−7,0…−3,6).
 - Số nhóm phúc lợi – lương: Spearman ρ = 0,14 (CI95 0,13–0,15) — yếu. Sau kiểm soát ngành/kinh nghiệm/vùng, mỗi nhóm phúc lợi thêm ≈ +3,2% lương (CI 3,0–3,5).
-- Độ nhạy: đếm phúc lợi thô ρ = 0,129; chỉ tin có ≥ 3 nhóm ρ = 0,079; trong từng ngành ρ trung bình 0,135 (từ −0,04 đến 0,21); chia lương thành 3 nhóm thay vì 4, thứ hạng các phúc lợi chênh nhiều nhất giữ nguyên.
+- Độ nhạy: đếm phúc lợi thô cho ρ = 0,129. Khi chỉ giữ tin có ít nhất 3 nhóm phúc lợi, ρ = 0,079. Trong từng ngành, ρ trung bình là 0,135 (từ −0,04 đến 0,21). Khi chia lương thành 3 nhóm, ba phúc lợi dẫn đầu giữ nguyên, còn du lịch và thưởng KPI đổi chỗ.
 - Giới hạn: tương quan chứ không nhân quả; phúc lợi là điều tin *viết ra*; tin giấu lương có ít phúc lợi hơn (4,14 so với 4,65 nhóm) nên kết quả chỉ áp dụng cho tin có lương.
 
 ### Q5 — Kỹ năng (Hiếu)
@@ -86,16 +86,16 @@ Biểu đồ `q2_salary_by_experience.png` ghi cỡ mẫu của cả năm bậc 
 ### Q6 — Dự đoán lương (Hiếu)
 | Mô hình | MAE (triệu) | RMSE | R² |
 |---|---|---|---|
-| Baseline (trung vị) | 5,760 | 11,565 | −0,036 |
-| **Ridge (one-hot + TF-IDF)** | **3,991** | **9,303** | **0,330** |
-| HistGradientBoosting (SVD) | 4,229 | 9,755 | 0,263 |
+| Baseline (trung vị) | 5,349 | 9,334 | −0,036 |
+| **Ridge (one-hot + TF-IDF)** | **3,655** | **7,182** | **0,387** |
+| HistGradientBoosting (SVD) | 3,901 | 7,600 | 0,313 |
 
-- Chia train/test **theo nhóm văn bản** (tin đăng lại có văn bản giống hệt luôn nằm cùng một phía; 0 văn bản trùng giữa train và test), chọn siêu tham số Ridge (alpha = 1) và HGB (learning rate = 0,1, max leaf nodes = 63) bằng GroupKFold 5-fold trên train. Train/test có 20.643/5.153 tin, tương ứng 19.738/4.935 nhóm.
-- Ridge giảm 31% sai số so với baseline. Văn bản tin tuyển dụng là feature quan trọng nhất, sau đó là số tháng kinh nghiệm.
-- Từ khoá tăng lương: "trưởng phòng", "trưởng", "manager", "giám đốc", "kế toán trưởng"; giảm lương: "thực tập", "tập sinh", "intern", "ctv".
-- 0,6% tin ghi mức lương ngay trong văn bản (vd. "thu nhập upto 20 triệu") — trong 5.128 tin test không nhắc số tiền, Ridge MAE đạt 3,937 triệu/tháng. Tám sai số lớn nhất đều là dự đoán thấp, gồm các vị trí kinh doanh/BĐS, quản lý và bác sĩ.
+- Che số tiền nhận diện được trong 201 tin trước khi chia theo nhóm văn bản đã chuẩn hoá. Train/test có 20.622/5.174 tin, với 19.540/4.886 nhóm và 0 nhóm trùng. Ridge (alpha = 1) và HGB (learning rate = 0,1, max leaf nodes = 63) được tinh chỉnh bằng GroupKFold 5-fold chỉ trên train. Ridge được chọn theo điểm CV trước khi đánh giá trên test.
+- Ridge giảm 32% MAE so với baseline trên cùng tập test. Văn bản tin tuyển dụng là đặc trưng quan trọng nhất, sau đó là số tháng kinh nghiệm.
+- Các từ chỉ cấp bậc như "trưởng phòng", "manager" và "giám đốc" gắn với dự đoán cao hơn. Các từ như "thực tập", "tập sinh" và "intern" gắn với dự đoán thấp hơn.
+- Tám sai số lớn nhất đều là dự đoán thấp, gồm các vị trí kỹ thuật viên, bác sĩ và kinh doanh. Nhóm trên 50 triệu chỉ có 24 tin trong tập test.
 
-**Nhận xét.** Văn bản tin tuyển dụng đủ để ước lượng mức tham chiếu: Ridge giảm 31% MAE so với baseline mà không dùng cột lương và không có văn bản trùng giữa train và test. Mô hình chủ yếu học cấp bậc vị trí từ văn bản. Sai số tăng mạnh ở tin lương cao (MAE khoảng 10 triệu ở khoảng 25–50 triệu), nên chỉ nên dùng cho vị trí phổ thông. Mô hình chưa được kiểm định trên tin "Thoả thuận"; Q3 cho thấy nhóm này nghiêng về TP.HCM và về các tin yêu cầu nhiều kinh nghiệm, đúng vùng mô hình dự đoán thấp.
+**Nhận xét.** Văn bản tin tuyển dụng đủ để ước lượng mức tham chiếu. Ridge giảm 32% MAE so với baseline sau khi loại cột lương, che số tiền nhận diện được và tách nhóm văn bản giữa train và test. Sai số tăng mạnh ở tin lương cao (MAE 9,83 triệu ở khoảng 25–50 triệu), nên mô hình phù hợp hơn cho vị trí phổ thông. Mô hình mới được kiểm định trên tin công bố lương. Q3 cho thấy tỷ lệ thoả thuận thay đổi theo địa phương và kinh nghiệm yêu cầu, nên khả năng áp dụng vào các tin thoả thuận vẫn cần kiểm chứng.
 
 ## §3.5 Tổng kết và phản tư
 
@@ -105,11 +105,11 @@ Biểu đồ `q2_salary_by_experience.png` ghi cỡ mẫu của cả năm bậc 
 - **Q1–Q2.** Chênh lệch giữa ngành cao nhất và thấp nhất là 7 triệu VND/tháng, so với 1 triệu giữa các vùng. Lương đăng tuyển gắn với thêm 22,15% mỗi năm kinh nghiệm yêu cầu sau điều chỉnh ngành và vùng.
 - **Q4.** Nhóm lương cao có thưởng hiệu quả/KPI/doanh số nhiều hơn nhóm thấp 13,53 điểm phần trăm (CI95 11,87–15,19). Tương quan giữa số nhóm phúc lợi và lương chỉ đạt ρ = 0,140.
 - **Q5.** SQL, Python và JavaScript vẫn có chênh lệch dương khi so cùng ngành và mức kinh nghiệm ở ngưỡng 20 tin mỗi phía, lần lượt +4,70; +5,80; +3,11 triệu/tháng (chỉ trong hai ô CNTT). Canva và CapCut vẫn có chênh lệch âm.
-- **Q6.** Ridge giảm MAE từ 5,760 xuống 3,991 triệu/tháng. Với 59 tin trên 50 triệu, sai số có dấu trung vị là −41,08 triệu/tháng.
+- **Q6.** Ridge giảm MAE từ 5,349 xuống 3,655 triệu/tháng. Với 24 tin trên 50 triệu, sai số có dấu trung vị là −41,99 triệu/tháng.
 
 ### Hạn chế
 
-- **Dữ liệu:** TopCV trong tháng 7–10/2025 có thiên lệch nền tảng và đăng lại. Lương thoả thuận có thể thiếu không ngẫu nhiên.
+- **Dữ liệu:** Tin TopCV có thiên lệch nền tảng và đăng lại. Bài LREC ghi thu thập trong tháng 7/2025, còn README nguồn ghi khoảng tháng 7–10/2025. CSV thiếu ngày đăng để đối chiếu. Lương thoả thuận có thể thiếu không ngẫu nhiên.
 - **Phương pháp:** Nhóm regex có thể bỏ sót kỹ năng/phúc lợi. Các mô hình điều chỉnh được những biến đã ghi nhận. Bootstrap lấy mẫu theo tin và có thể bỏ qua phụ thuộc giữa tin của cùng công ty. TF-IDF chưa tách từ tiếng Việt.
 - **Phạm vi:** Mức lương là trung điểm đăng tuyển. Kết quả mô tả liên hệ trong mẫu và hiệu năng mô hình được đo trên tin có công bố lương.
 
