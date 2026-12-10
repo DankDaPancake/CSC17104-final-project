@@ -59,19 +59,19 @@ Tóm lại, các tin yêu cầu nhiều kinh nghiệm hơn thường đăng mứ
 Biểu đồ `q2_salary_by_experience.png` ghi cỡ mẫu của cả năm bậc và làm nổi bật nhóm trên 5 năm. Bảng độ nhạy trong notebook Q2 còn ghi các ước tính thô khi giới hạn mẫu, lần lượt là +21,66% cho mức tối đa 5 năm và +18,27% cho tin toàn thời gian.
 
 ### Q3 — Tin không công bố lương (Tiến)
-- 29,2% tin để "Thoả thuận"; cao nhất ở "Nghề khác" (44%) và CNTT (42%), thấp nhất ở Giáo dục (24%).
-- Từ mức 1–2 năm trở lên, kinh nghiệm càng cao càng hay giấu lương: 28% → 41% (3–5 năm) → 69% (trên 5 năm); riêng "Dưới 1 năm" thấp nhất (15%), "Không yêu cầu" 26%.
-- TP.HCM (35%) và tỉnh khác (36%) giấu lương nhiều hơn Hà Nội (22%); thực tập (47%) cao hơn toàn thời gian (29%).
-- Mọi biến đều có liên hệ có ý nghĩa (chi-square) nhưng **yếu**: vùng (Cramér's V ≈ 0,150) và mức kinh nghiệm (≈ 0,147) gần như ngang nhau, ngành ≈ 0,09.
-
-- Sau bỏ trùng, tỷ lệ thoả thuận tăng từ 28,39% (chỉ tin Việt Nam) lên 29,18%. Giữ một địa điểm cho 29,39%. Odds điều chỉnh TP.HCM/Hà Nội là 2,01, còn nhóm trên 5 năm so với 1–2 năm là 6,20.
+- 29,2% tin (10.637/36.457) để "Thoả thuận". Cao nhất ở "Nghề khác" (43,6%, n = 264) và CNTT (41,7%, n = 1.490); thấp nhất ở Giáo dục (23,9%, n = 983).
+- **Vùng:** Hà Nội 21,6% (CI95 20,9–22,2) so với TP.HCM 34,8% và tỉnh khác 36,0%. OR điều chỉnh (logistic đa biến) 2,01 và 2,19 so với Hà Nội, gần bằng OR thô → không do ngành/kinh nghiệm/hợp đồng.
+- **Kinh nghiệm:** Dưới 1 năm 14,6% → 1–2 năm 28,1% → 3–5 năm 40,6% → trên 5 năm 68,6%. Nhóm trên 5 năm chỉ có 188 tin (CI 61,7–74,8%; OR điều chỉnh 8,4, CI 6,1–11,6) — chỉ đọc định tính. OR là tỉ số odds, không phải tỉ số xác suất (OR thô 6,3 nhưng xác suất chỉ gấp ~2,7 lần).
+- **Hợp đồng:** thực tập 47,1% (n = 650) và bán thời gian 37,3% cao hơn toàn thời gian 28,5%; sau điều chỉnh OR của thực tập là 3,16.
+- Mọi biến đều liên hệ có ý nghĩa nhưng **yếu**: Cramér's V vùng 0,150, kinh nghiệm 0,147, ngành 0,089, hợp đồng 0,069; pseudo-R² mô hình đầy đủ chỉ 0,049. Bỏ các nhóm nhỏ và fit lại, OR gần như không đổi.
+- **Nối Q1:** tập tin có lương nghiêng về Hà Nội (49,1% so với 44,3% toàn bộ) và ít vị trí 3–5 năm hơn (14,5% so với 17,3%) → Q1/Q2 mô tả phần thị trường chịu công bố lương, không thể đo hướng lệch vì không biết lương thật của tin bị giấu.
 
 ### Q4 — Phúc lợi (Tiến)
-- Phổ biến nhất: bảo hiểm bắt buộc (71% tin), du lịch/nghỉ mát (44%), lương/thưởng tháng 13 (41%).
-- Tương quan số nhóm phúc lợi – lương yếu (Spearman ρ ≈ 0,14).
-- Khác biệt lớn nhất giữa nhóm lương cao và thấp: thưởng hiệu quả/KPI/doanh số (+14 điểm %); đào tạo lại phổ biến hơn ở nhóm lương thấp (−5 điểm %).
-
-- Chênh lệch KPI dương trong tất cả các tầng đủ dữ liệu. Đào tạo đổi dấu ở ba trong bốn mức kinh nghiệm so sánh được. Số phúc lợi trước gom nhóm cho ρ = 0,129. Hai ước lượng Spearman giữ nguyên đến ba chữ số thập phân khi hạ trần xuống 100 triệu.
+- Phổ biến nhất: bảo hiểm bắt buộc (70,9%, CI95 70,4–71,3), du lịch/nghỉ mát (43,8%), lương/thưởng tháng 13 (40,7%).
+- So nhóm lương thấp nhất (≤ 10,5 triệu, n = 7.088) với cao nhất (≥ 17,75 triệu, n = 6.012) trên 16 nhóm phúc lợi: 13/16 nhóm có khác biệt (CI95 loại 0, còn p < 0,05 sau hiệu chỉnh Holm). Lớn nhất: thưởng KPI/doanh số +13,5 điểm % (CI +11,9…+15,2), du lịch +13,2; ngược chiều duy nhất: đào tạo −5,3 (−7,0…−3,6).
+- Số nhóm phúc lợi – lương: Spearman ρ = 0,14 (CI95 0,13–0,15) — yếu. Sau kiểm soát ngành/kinh nghiệm/vùng, mỗi nhóm phúc lợi thêm ≈ +3,2% lương (CI 3,0–3,5).
+- Độ nhạy: đếm phúc lợi thô ρ = 0,129; chỉ tin có ≥ 3 nhóm ρ = 0,079; trong từng ngành ρ trung bình 0,135 (từ −0,04 đến 0,21); chia lương thành 3 nhóm thay vì 4, thứ hạng các phúc lợi chênh nhiều nhất giữ nguyên.
+- Giới hạn: tương quan chứ không nhân quả; phúc lợi là điều tin *viết ra*; tin giấu lương có ít phúc lợi hơn (4,14 so với 4,65 nhóm) nên kết quả chỉ áp dụng cho tin có lương.
 
 ### Q5 — Kỹ năng (Hiếu)
 - Được yêu cầu nhiều nhất: Excel/tin học văn phòng, phần mềm kế toán/MISA, AutoCAD.
@@ -102,7 +102,7 @@ Biểu đồ `q2_salary_by_experience.png` ghi cỡ mẫu của cả năm bậc 
 
 ### Phát hiện chính
 
-- **Bất ngờ nhất (Q3).** Tin TP.HCM có odds thoả thuận gấp 2,01 lần Hà Nội sau điều chỉnh ngành, kinh nghiệm và hợp đồng (CI95 1,93–2,12). Nhóm trên 5 năm có odds gấp 6,20 lần nhóm 1–2 năm (CI95 4,44–8,66).
+- **Bất ngờ nhất (Q3).** Tin TP.HCM có odds thoả thuận gấp 2,01 lần Hà Nội sau điều chỉnh (CI95 1,91–2,12). Sau điều chỉnh, nhóm trên 5 năm có odds gấp 8,41 lần nhóm không yêu cầu kinh nghiệm (CI95 6,12–11,57).
 - **Q1–Q2.** Chênh lệch giữa ngành cao nhất và thấp nhất là 7 triệu VND/tháng, so với 1 triệu giữa các vùng. Lương đăng tuyển gắn với thêm 22,15% mỗi năm kinh nghiệm yêu cầu sau điều chỉnh ngành và vùng.
 - **Q4.** Nhóm lương cao có thưởng hiệu quả/KPI/doanh số nhiều hơn nhóm thấp 13,53 điểm phần trăm (CI95 11,87–15,19). Tương quan giữa số nhóm phúc lợi và lương chỉ đạt ρ = 0,140.
 - **Q5.** SQL, Python và JavaScript vẫn có chênh lệch dương khi so cùng ngành và mức kinh nghiệm ở ngưỡng 20 tin mỗi phía, lần lượt +4,70; +5,80; +3,11 triệu/tháng (chỉ trong hai ô CNTT). Canva và CapCut vẫn có chênh lệch âm.
@@ -129,6 +129,8 @@ Ban đầu, mình thử tách Đà Nẵng thành một nhóm riêng vì muốn x
 #### Tiến · 24127130
 
 [TODO: Tự viết bởi Tiến]
+
+Tiến có [bản nháp phản tư](../docs/PHAN_TU_TIEN.md) để rà soát trước khi đưa vào bản nộp.
 
 - Khó khăn cá nhân và cách xử lý:
 - Bài học rút ra:

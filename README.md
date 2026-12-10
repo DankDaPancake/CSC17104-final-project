@@ -73,6 +73,7 @@ curl -L -o data/raw/VietJobs.csv https://huggingface.co/datasets/dinhieufam/Viet
 ```bash
 python scripts/build_nb02.py
 python scripts/build_nb_analysis.py
+python scripts/build_nb_q3_q4.py
 python scripts/build_nb08.py
 python scripts/run_nb.py "notebooks/0*.ipynb"
 python scripts/build_slides.py
@@ -112,7 +113,7 @@ D3 là đặc trưng dẫn xuất (trung điểm lương, số tháng kinh nghi�
 
 ## Phát hiện chính
 
-- **Bất ngờ nhất (Q3).** Tin TP.HCM có odds thoả thuận gấp 2,01 lần Hà Nội sau điều chỉnh ngành, kinh nghiệm và hợp đồng (CI95 1,93–2,12). Nhóm trên 5 năm có odds gấp 6,20 lần nhóm 1–2 năm (CI95 4,44–8,66).
+- **Bất ngờ nhất (Q3).** Tin TP.HCM có odds thoả thuận gấp 2,01 lần Hà Nội sau điều chỉnh (CI95 1,91–2,12). Sau điều chỉnh, nhóm trên 5 năm có odds gấp 8,41 lần nhóm không yêu cầu kinh nghiệm (CI95 6,12–11,57).
 - **Q1–Q2.** Chênh lệch giữa ngành cao nhất và thấp nhất là 7 triệu VND/tháng, so với 1 triệu giữa các vùng. Lương đăng tuyển gắn với thêm 22,15% mỗi năm kinh nghiệm yêu cầu sau điều chỉnh ngành và vùng.
 - **Q4.** Nhóm lương cao có thưởng hiệu quả/KPI/doanh số nhiều hơn nhóm thấp 13,53 điểm phần trăm (CI95 11,87–15,19). Tương quan giữa số nhóm phúc lợi và lương chỉ đạt ρ = 0,140.
 - **Q5.** SQL, Python và JavaScript vẫn có chênh lệch dương khi so cùng ngành và mức kinh nghiệm ở ngưỡng 20 tin mỗi phía, lần lượt +4,70; +5,80; +3,11 triệu/tháng. Canva và CapCut vẫn có chênh lệch âm.
