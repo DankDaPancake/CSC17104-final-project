@@ -9,6 +9,7 @@ dependencies:
   - numpy
   - pandas
   - scipy
+  - statsmodels
   - matplotlib
   - seaborn
   - scikit-learn
