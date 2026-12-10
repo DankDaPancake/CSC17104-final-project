@@ -54,7 +54,7 @@ Hồi quy riêng cho từng ngành cho thấy chênh lệch lương đăng tuy�
 
 Trên toàn mẫu, ước tính đã điều chỉnh là +22,15%. Khi chỉ giữ các tin yêu cầu tối đa 5 năm kinh nghiệm, con số này là +22,76%. Khi chỉ giữ các tin toàn thời gian, ước tính là +19,24%. Kết quả khi giới hạn tối đa 5 năm gần với mức toàn mẫu hơn. Mối liên hệ giữa kinh nghiệm yêu cầu và lương vẫn dương qua cả hai phép kiểm tra độ nhạy.
 
-Tóm lại, các tin yêu cầu nhiều kinh nghiệm hơn thường đăng mức lương cao hơn, với mức chênh lệch khác nhau giữa các ngành. Dữ liệu chỉ cho phép so sánh giữa các tin tuyển dụng trong cùng giai đoạn. Để đánh giá mức tăng lương của một cá nhân, cần theo dõi lương của người đó theo thời gian. Sau yếu tố kinh nghiệm, Q5 sẽ tìm hiểu những kỹ năng nào gắn với mức lương cao hơn trong cùng một ngành và cùng bậc kinh nghiệm.
+Tóm lại, các tin yêu cầu nhiều kinh nghiệm hơn thường đăng mức lương cao hơn, với mức chênh lệch khác nhau giữa các ngành. Dữ liệu chỉ cho phép so sánh giữa các tin tuyển dụng trong cùng giai đoạn. Để đánh giá mức tăng lương của một cá nhân, cần theo dõi lương của người đó theo thời gian. Sau yếu tố kinh nghiệm, Q5 sẽ tìm hiểu những kỹ năng nào gắn với mức lương cao hơn khi so trong cùng một ngành, rồi kiểm tra lại khi cố định thêm bậc kinh nghiệm.
 
 Biểu đồ `q2_salary_by_experience.png` ghi cỡ mẫu của cả năm bậc và làm nổi bật nhóm trên 5 năm. Bảng độ nhạy trong notebook Q2 còn ghi các ước tính thô khi giới hạn mẫu, lần lượt là +21,66% cho mức tối đa 5 năm và +18,27% cho tin toàn thời gian.
 
@@ -80,18 +80,23 @@ Biểu đồ `q2_salary_by_experience.png` ghi cỡ mẫu của cả năm bậc 
 - "AI" đứng cạnh Photoshop/InDesign… được hiểu là Adobe Illustrator, không phải trí tuệ nhân tạo.
 
 - Phân tầng theo ngành và kinh nghiệm vẫn giữ dấu của SQL, Python, JavaScript, Canva và CapCut ở cả hai ngưỡng hỗ trợ 10 và 20. Có 25/32 nhóm đạt 100 tin lương hợp lệ.
+- Ở ngưỡng 20 tin mỗi phía, SQL, Python và JavaScript chỉ còn hai ô CNTT (1–2 năm và 3–5 năm), với 136, 65 và 83 tin có kỹ năng. CI95 lần lượt là 1,13…6,80; 3,05…7,75 và 0,09…6,66 triệu. Ba ước lượng này chỉ mô tả tin CNTT. Canva (7 ô, 565 tin, −2,59…−1,32) và CapCut (7 ô, 770 tin, −1,79…−0,69) có nhiều ô hơn.
+
+**Nhận xét.** Kỹ năng phổ biến nhất (Excel, MISA, AutoCAD) là yêu cầu nền, chưa phải kỹ năng gắn với lương cao. SQL, Python và JavaScript gắn với lương đăng tuyển cao hơn khi so trong cùng ngành. Khi cố định thêm kinh nghiệm, kết luận này chỉ còn đứng được cho tin CNTT. Canva và CapCut âm vì thường đi với vị trí nội dung cấp thấp trong Marketing, không có nghĩa kỹ năng làm giảm lương. Regex mới nhận diện kỹ năng ở 58,9% tin, nên chênh lệch có thể bị ước lượng thấp đi.
 
 ### Q6 — Dự đoán lương (Hiếu)
 | Mô hình | MAE (triệu) | RMSE | R² |
 |---|---|---|---|
 | Baseline (trung vị) | 5,760 | 11,565 | −0,036 |
 | **Ridge (one-hot + TF-IDF)** | **3,991** | **9,303** | **0,330** |
-| HistGradientBoosting (SVD) | 4,213 | 9,752 | 0,263 |
+| HistGradientBoosting (SVD) | 4,229 | 9,755 | 0,263 |
 
 - Chia train/test **theo nhóm văn bản** (tin đăng lại có văn bản giống hệt luôn nằm cùng một phía; 0 văn bản trùng giữa train và test), chọn siêu tham số Ridge (alpha = 1) và HGB (learning rate = 0,1, max leaf nodes = 63) bằng GroupKFold 5-fold trên train. Train/test có 20.643/5.153 tin, tương ứng 19.738/4.935 nhóm.
 - Ridge giảm 31% sai số so với baseline. Văn bản tin tuyển dụng là feature quan trọng nhất, sau đó là số tháng kinh nghiệm.
 - Từ khoá tăng lương: "trưởng phòng", "trưởng", "manager", "giám đốc", "kế toán trưởng"; giảm lương: "thực tập", "tập sinh", "intern", "ctv".
 - 0,6% tin ghi mức lương ngay trong văn bản (vd. "thu nhập upto 20 triệu") — trong 5.128 tin test không nhắc số tiền, Ridge MAE đạt 3,937 triệu/tháng. Tám sai số lớn nhất đều là dự đoán thấp, gồm các vị trí kinh doanh/BĐS, quản lý và bác sĩ.
+
+**Nhận xét.** Văn bản tin tuyển dụng đủ để ước lượng mức tham chiếu: Ridge giảm 31% MAE so với baseline mà không dùng cột lương và không có văn bản trùng giữa train và test. Mô hình chủ yếu học cấp bậc vị trí từ văn bản. Sai số tăng mạnh ở tin lương cao (MAE khoảng 10 triệu ở khoảng 25–50 triệu), nên chỉ nên dùng cho vị trí phổ thông. Mô hình chưa được kiểm định trên tin "Thoả thuận"; Q3 cho thấy nhóm này nghiêng về TP.HCM và về các tin yêu cầu nhiều kinh nghiệm, đúng vùng mô hình dự đoán thấp.
 
 ## §3.5 Tổng kết và phản tư
 
@@ -100,7 +105,7 @@ Biểu đồ `q2_salary_by_experience.png` ghi cỡ mẫu của cả năm bậc 
 - **Bất ngờ nhất (Q3).** Tin TP.HCM có odds thoả thuận gấp 2,01 lần Hà Nội sau điều chỉnh (CI95 1,91–2,12). Sau điều chỉnh, nhóm trên 5 năm có odds gấp 8,41 lần nhóm không yêu cầu kinh nghiệm (CI95 6,12–11,57).
 - **Q1–Q2.** Chênh lệch giữa ngành cao nhất và thấp nhất là 7 triệu VND/tháng, so với 1 triệu giữa các vùng. Lương đăng tuyển gắn với thêm 22,15% mỗi năm kinh nghiệm yêu cầu sau điều chỉnh ngành và vùng.
 - **Q4.** Nhóm lương cao có thưởng hiệu quả/KPI/doanh số nhiều hơn nhóm thấp 13,53 điểm phần trăm (CI95 11,87–15,19). Tương quan giữa số nhóm phúc lợi và lương chỉ đạt ρ = 0,140.
-- **Q5.** SQL, Python và JavaScript vẫn có chênh lệch dương khi so cùng ngành và mức kinh nghiệm ở ngưỡng 20 tin mỗi phía, lần lượt +4,70; +5,80; +3,11 triệu/tháng. Canva và CapCut vẫn có chênh lệch âm.
+- **Q5.** SQL, Python và JavaScript vẫn có chênh lệch dương khi so cùng ngành và mức kinh nghiệm ở ngưỡng 20 tin mỗi phía, lần lượt +4,70; +5,80; +3,11 triệu/tháng (chỉ trong hai ô CNTT). Canva và CapCut vẫn có chênh lệch âm.
 - **Q6.** Ridge giảm MAE từ 5,760 xuống 3,991 triệu/tháng. Với 59 tin trên 50 triệu, sai số có dấu trung vị là −41,08 triệu/tháng.
 
 ### Hạn chế
@@ -133,11 +138,11 @@ Tiến có [bản nháp phản tư](../docs/PHAN_TU_TIEN.md) để rà soát tr�
 
 #### Hiếu · 24127169
 
-[TODO: Tự viết bởi Hiếu]
+Khó nhất với mình là quyết định nên tin con số nào. Ở Q5, khi cố định thêm kinh nghiệm, SQL, Python và JavaScript vẫn giữ dấu dương nên lúc đầu mình định viết là kết quả vững. Khi liệt kê các ô thật sự được dùng, mình thấy cả ba chỉ dựa trên hai ô CNTT với 65–136 tin, nên mình thêm bảng cỡ mẫu và thu hẹp kết luận về tin CNTT. Ở Q6, mình phải tự trả lời câu hỏi mô hình có "nhìn trộm" lương không: kiểm tra văn bản trùng giữa train và test, rồi bỏ các tin có ghi số tiền trong văn bản để xem MAE thay đổi bao nhiêu.
 
-- Khó khăn cá nhân và cách xử lý:
-- Bài học rút ra:
-- Cách dùng LLM, phần đã tự kiểm chứng hoặc viết lại:
+Bài học rút ra là kết quả giữ dấu chưa chắc đã vững; cần xem ước lượng dựa trên bao nhiêu dữ liệu. Với mô hình, MAE tổng thể che mất việc sai số ở tin lương cao lớn gấp nhiều lần tin phổ thông, nên phân tích sai số theo khoảng lương quan trọng không kém con số MAE.
+
+Mình dùng Claude Code để dựng pipeline, sinh notebook, chạy lại kiểm tra cỡ mẫu và soạn nháp nhận xét. Mình đối chiếu từng số trong kết luận với đầu ra notebook 07–08. Khi chạy lại, MAE của HGB ra 4,229 thay vì 4,213 dù mã không đổi, nên mình cập nhật báo cáo và slide theo lần chạy mới và ghi lại điểm này.
 
 ## 5. Tái lập
 
